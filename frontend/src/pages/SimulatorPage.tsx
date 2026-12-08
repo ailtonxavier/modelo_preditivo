@@ -342,6 +342,7 @@ export function SimulatorPage({ samplesData }: SimulatorPageProps) {
                 figureNumber="EXPLICAÇÃO"
                 title="Fatores que Mais Influenciaram esta Decisão"
                 subtitle="Barras em vermelho empurraram a classificação para Ataque; barras em verde favoreceram Tráfego Normal"
+                footnote="Este gráfico mostra a explicabilidade local (calculada via contribuição das árvores do LightGBM / SHAP): em vez de olhar apenas a média geral da base, ele revela exatamente quais atributos deste fluxo específico aumentaram ou reduziram a probabilidade de ataque."
               >
                 <div className="h-72 w-full">
                   <ResponsiveContainer width="100%" height="100%">
@@ -377,6 +378,7 @@ export function SimulatorPage({ samplesData }: SimulatorPageProps) {
                 figureNumber="COMPARAÇÃO"
                 title="Resposta dos Três Modelos para este Registro"
                 subtitle={`Comparação usando ponto de corte de ${Math.round(result.threshold * 100)}%`}
+                footnote="Quando os três modelos concordam com probabilidades extremas (próximas de 0% ou 100%), há maior segurança na classificação. Divergências entre a Regressão Logística e os modelos de árvore geralmente indicam padrões não-lineares."
               >
                 <table className="table-booktabs">
                   <thead>

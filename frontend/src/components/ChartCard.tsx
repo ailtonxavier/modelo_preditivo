@@ -43,8 +43,8 @@ export function ChartCard({
       <div className="p-5">{children}</div>
 
       {footnote && (
-        <div className="border-t border-[#1C2432] bg-[#0D121B] px-5 py-2.5 text-[11px] leading-relaxed text-[#9FB0C3]">
-          <span className="font-semibold text-[#E6EDF3]">Nota metodológica: </span>
+        <div className="border-t border-[#1C2432] bg-[#0D121B] px-5 py-3 text-xs leading-relaxed text-[#9FB0C3]">
+          <span className="font-semibold text-[#60A5FA]">Como interpretar: </span>
           {footnote}
         </div>
       )}

@@ -14,6 +14,7 @@ import {
 import { Search } from "lucide-react";
 import { ChartCard } from "../components/ChartCard";
 import { MetricStrip } from "../components/MetricStrip";
+import { StatsGuide } from "../components/StatsGuide";
 import type { EdaResponse } from "../types/api";
 
 interface EdaPageProps {
@@ -65,11 +66,35 @@ export function EdaPage({ data }: EdaPageProps) {
         ]}
       />
 
+      <StatsGuide
+        title="Por que olhar Média e Mediana juntas nesta base?"
+        subtitle="Conceito essencial para interpretar estatísticas de tráfego de rede"
+        defaultOpen
+        items={[
+          {
+            term: "Média Aritmética",
+            explanation:
+              "Soma de todos os valores dividida pela quantidade de registros. Em dados de rede, poucos fluxos gigantes (outliers) podem puxar a média fortemente para cima.",
+          },
+          {
+            term: "Mediana (Percentil 50)",
+            explanation:
+              "Valor central que divide os registros ordenados ao meio (50% abaixo, 50% acima). É resistente a valores extremos e mostra o comportamento típico de uma conexão comum.",
+          },
+          {
+            term: "Diferença Normal vs Ataque",
+            explanation:
+              "Quando a mediana ou a distribuição de uma variável muda drasticamente entre tráfego Normal e Ataque (como ocorre em sttl e rate), essa variável tende a ter alto poder preditivo.",
+          },
+        ]}
+      />
+
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <ChartCard
           figureNumber="GRÁFICO 1"
           title="Principais Protocolos de Rede e Percentual de Ataques"
           subtitle="Quantidade de conexões normais e maliciosas nos 10 protocolos mais frequentes"
+          footnote="As barras empilhadas mostram o volume total de fluxos (eixo esquerdo) e a linha amarela mostra a porcentagem de ataques dentro de cada protocolo (eixo direito). Protocolos menos comuns como unas e ospf têm altíssima proporção de ataques nesta base."
           className="xl:col-span-7"
         >
           <div className="h-72 w-full">
@@ -97,6 +122,7 @@ export function EdaPage({ data }: EdaPageProps) {
           figureNumber="GRÁFICO 2"
           title="Distribuição do TTL de Origem (sttl)"
           subtitle="Uma das variáveis que melhor separa tráfego normal de ataques na base UNSW-NB15"
+          footnote="TTL (Time-to-Live) indica o tempo de vida de um pacote na rede. Na faixa de 254–255 há grande concentração de ataques, enquanto na faixa de 0–31 predomina tráfego normal — por isso o sttl aparece no topo da importância dos modelos."
           className="xl:col-span-5"
         >
           <div className="h-72 w-full">
@@ -119,6 +145,7 @@ export function EdaPage({ data }: EdaPageProps) {
         figureNumber="GRÁFICO 3"
         title="Volume de Tráfego por Serviço de Rede"
         subtitle="Comparação entre conexões normais e maliciosas por serviço (DNS, HTTP, SMTP, FTP, entre outros)"
+        footnote="A categoria 'nao_identificado' (originalmente '-' no CSV) representa fluxos sem protocolo de aplicação reconhecido. Serviços como DNS apresentam altíssima taxa de ataque devido ao grande volume de ataques da família Generic."
       >
         <div className="h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
@@ -146,6 +173,7 @@ export function EdaPage({ data }: EdaPageProps) {
         figureNumber="TABELA 1"
         title="Médias e Medianas das Variáveis Numéricas (Normal vs Ataque)"
         subtitle="Resumo estatístico das 39 variáveis numéricas da base de dados"
+        footnote="As variáveis estão ordenadas da maior para a menor separação relativa entre tráfego Normal e Ataque. Compare sempre a Média com a Mediana para identificar variáveis com valores extremos (cauda longa)."
         rightSlot={
           <div className="relative">
             <Search className="pointer-events-none absolute top-2 left-2.5 h-3.5 w-3.5 text-[#8B949E]" />

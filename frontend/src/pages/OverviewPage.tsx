@@ -11,6 +11,7 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import { ChartCard } from "../components/ChartCard";
 import { MetricStrip } from "../components/MetricStrip";
+import { StatsGuide } from "../components/StatsGuide";
 import type { OverviewResponse } from "../types/api";
 
 interface OverviewPageProps {
@@ -76,11 +77,51 @@ export function OverviewPage({ data, onNavigate }: OverviewPageProps) {
         ]}
       />
 
+      {/* Guia rápido das métricas */}
+      <StatsGuide
+        title="Entenda as Métricas Estatísticas"
+        subtitle="Resumo prático do que cada indicador mede na avaliação dos modelos"
+        defaultOpen
+        items={[
+          {
+            term: "AUC-ROC",
+            explanation:
+              "Mede a capacidade geral do modelo de separar conexões normais de ataques em todos os pontos de corte possíveis. Vai de 50% (chute aleatório) a 100% (separação perfeita).",
+          },
+          {
+            term: "Acurácia",
+            explanation:
+              "Percentual total de acertos (normais e ataques somados) em relação a todos os registros avaliados. Quando a base é desbalanceada, precisa ser analisada junto com Precisão e Recall.",
+          },
+          {
+            term: "Precisão",
+            explanation:
+              "Entre todos os fluxos que o modelo classificou como ataque, qual percentual realmente era ataque. Precisão alta significa poucos falsos alarmes.",
+          },
+          {
+            term: "Sensibilidade (Recall)",
+            explanation:
+              "Entre todos os ataques reais presentes na base, qual percentual o modelo conseguiu detectar. Recall alto significa poucos ataques passando despercebidos.",
+          },
+          {
+            term: "F1-Score",
+            explanation:
+              "Média harmônica entre Precisão e Sensibilidade. Penaliza extremos e resume em um único número o equilíbrio entre evitar falsos alarmes e capturar ataques.",
+          },
+          {
+            term: "Taxa de Falsos Alarmes (FPR)",
+            explanation:
+              "Percentual de conexões legítimas (normais) que o modelo bloqueou ou sinalizou por engano como ataque. Quanto menor, melhor a operação da rede.",
+          },
+        ]}
+      />
+
       {/* Tabela comparativa simples */}
       <ChartCard
         figureNumber="TABELA 1"
         title="Comparação de Desempenho dos Modelos no Conjunto de Teste"
         subtitle={`Modelos treinados em ${data.train_file} (${dataset_summary.train_records.toLocaleString("pt-BR")} registros) e testados em ${data.test_file} (${dataset_summary.test_records.toLocaleString("pt-BR")} registros), com ponto de corte padrão de 50%.`}
+        footnote="Modelos baseados em árvores (LightGBM e Floresta Aleatória) superam a Regressão Logística porque conseguem capturar relações não-lineares entre atributos de rede (como combinações de protocolo, TTL e volume de pacotes)."
         rightSlot={
           <button
             type="button"
@@ -180,6 +221,7 @@ export function OverviewPage({ data, onNavigate }: OverviewPageProps) {
           figureNumber="GRÁFICO 1"
           title="Comparação Visual entre os Modelos (%)"
           subtitle="Desempenho nas cinco métricas principais avaliadas no conjunto de teste"
+          footnote="Observe que todos os modelos mantêm Precisão acima de 98%, mas os modelos de árvore entregam maior Sensibilidade (Recall), capturando mais ataques reais sem elevar os falsos alarmes."
           className="xl:col-span-6"
         >
           <div className="h-80 w-full">
@@ -204,6 +246,7 @@ export function OverviewPage({ data, onNavigate }: OverviewPageProps) {
           figureNumber="GRÁFICO 2"
           title="Quantidade de Registros por Tipo de Tráfego"
           subtitle="Comparação entre a base de treino e a base de teste nas 10 categorias"
+          footnote="A base apresenta forte desbalanceamento: Normal, Generic e Exploits concentram a maioria dos exemplos, enquanto Worms, Shellcode e Backdoor são raros — o que explica o desafio na classificação multiclasse."
           className="xl:col-span-6"
         >
           <div className="h-80 w-full">

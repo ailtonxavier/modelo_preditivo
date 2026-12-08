@@ -250,6 +250,7 @@ export function BatchScoringPage() {
               figureNumber="GRÁFICO 1"
               title="Distribuição das Probabilidades de Ataque"
               subtitle={`Faixas acima do ponto de corte (${Math.round(result.threshold * 100)}%) em vermelho`}
+              footnote="Um classificador bem ajustado concentra a maioria dos fluxos nas pontas do histograma (0–10% para conexões claramente normais e 90–100% para ataques evidentes), deixando poucos registros na faixa intermediária de incerteza."
               className="xl:col-span-6"
             >
               <div className="h-68 w-full">
@@ -276,6 +277,7 @@ export function BatchScoringPage() {
               figureNumber="GRÁFICO 2"
               title="Quantidade por Tipo de Tráfego Previsto"
               subtitle="Classificação multiclasse dos registros do lote"
+              footnote="A classificação multiclasse complementa a detecção binária indicando qual família de ataque mais se assemelha a cada fluxo sinalizado, facilitando a triagem."
               className="xl:col-span-6"
             >
               <div className="h-68 w-full">

@@ -118,6 +118,7 @@ export function ModelLabPage({ data }: ModelLabPageProps) {
           figureNumber="GRÁFICO 1"
           title="Curva ROC Comparativa"
           subtitle="Quanto mais próxima do canto superior esquerdo, maior a capacidade do modelo de separar tráfego normal de ataques"
+          footnote="O eixo horizontal mostra a Taxa de Falsos Alarmes e o eixo vertical mostra a Taxa de Detecção (Sensibilidade). A linha tracejada representa um classificador aleatório (50%). A área sob cada curva é o valor de AUC-ROC."
         >
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -145,6 +146,7 @@ export function ModelLabPage({ data }: ModelLabPageProps) {
           figureNumber="GRÁFICO 2"
           title={`Variáveis Mais Importantes — ${modelLabelPt(activeModel.model_id)}`}
           subtitle="As 12 colunas da base de dados que mais ajudaram o modelo a tomar decisões (%)"
+          footnote="Nos modelos de árvore (LightGBM e Floresta Aleatória), a importância mede quanto cada variável reduziu o erro ao dividir os dados. Na Regressão Logística, reflete a magnitude relativa dos pesos (coeficientes) após padronização."
         >
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -165,6 +167,7 @@ export function ModelLabPage({ data }: ModelLabPageProps) {
         figureNumber="GRÁFICO 3"
         title={`Ajuste do Ponto de Corte e Matriz de Confusão — ${modelLabelPt(activeModel.model_id)}`}
         subtitle="Arraste o controle para testar diferentes pontos de corte: valores menores detectam mais ataques, mas geram mais falsos alarmes"
+        footnote="A Matriz de Confusão cruza a classe real com a previsão do modelo: VN (Acerto Normal) e VP (Ataque Detectado) são acertos; FP (Falso Alarme) bloqueia tráfego legítimo; FN (Ataque Perdido) deixa uma intrusão passar. Reduzir o ponto de corte diminui FN, mas tende a aumentar FP."
         rightSlot={
           <div className="flex items-center gap-3 border border-[#2B3545] bg-[#0D121B] px-3 py-1.5">
             <span className="font-mono-num text-[11px] text-[#9FB0C3]">Ponto de corte:</span>
@@ -244,6 +247,7 @@ export function ModelLabPage({ data }: ModelLabPageProps) {
         figureNumber="GRÁFICO 4"
         title="Desempenho na Classificação por Tipo de Ataque (10 Categorias)"
         subtitle={`Modelo LightGBM Multiclasse — Acurácia global: ${pct(data.multiclass_model.accuracy)}. Categorias raras como Worms e Shellcode têm menos exemplos na base, o que explica a menor pontuação.`}
+        footnote="Classes com alto volume e assinatura distinta (como Normal e Generic) atingem F1 elevado. Já ataques minoritários (Worms, Analysis, Backdoor) possuem poucos exemplos no treino e comportamento semelhante a Exploits ou DoS, gerando maior confusão entre si."
       >
         <div className="h-80 w-full">
           <ResponsiveContainer width="100%" height="100%">
