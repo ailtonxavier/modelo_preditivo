@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    background-color: #0b0f17;
+    color: #e6edf3;
+    min-height: 100vh;
+  }
+
+  .font-serif-editorial {
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+
+  .font-mono-num {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* LaTeX booktabs-inspired scientific tables (dark academic edition) */
+.table-booktabs {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid #8b949e;
+  border-bottom: 2px solid #8b949e;
+}
+
+.table-booktabs thead th {
+  border-bottom: 1px solid #485364;
+  padding: 0.65rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9fb0c3;
+}
+
+.table-booktabs tbody td {
+  border-bottom: 1px solid #1f2735;
+  padding: 0.6rem;
+  font-size: 0.8rem;
+}
+
+.table-booktabs tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-booktabs tbody tr:hover {
+  background-color: #161d29;
+}
+
+/* Clean dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d121b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3545;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4a60;
+}
+
+/* Recharts tooltip styling for dark scientific editorial theme */
+.recharts-default-tooltip {
+  background-color: #121824 !important;
+  border: 1px solid #2d3748 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55) !important;
+  font-family: "IBM Plex Sans", sans-serif !important;
+  font-size: 12px !important;
+  color: #e6edf3 !important;
+}
+
+.recharts-tooltip-label {
+  font-family: "IBM Plex Mono", monospace !important;
+  font-weight: 600 !important;
+  color: #60a5fa !important;
+  margin-bottom: 4px !important;
+}
+
+.recharts-tooltip-item {
+  color: #e6edf3 !important;
+}

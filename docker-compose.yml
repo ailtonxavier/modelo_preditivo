@@ -1,0 +1,40 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: netsentinel-backend
+    restart: unless-stopped
+    environment:
+      DATA_DIR: /data
+      ARTIFACTS_DIR: /app/artifacts
+      CORS_ORIGINS: "*"
+      LOG_LEVEL: INFO
+    volumes:
+      - ./unsw_train.csv:/data/unsw_train.csv:ro
+      - ./unsw_test.csv:/data/unsw_test.csv:ro
+      - model_artifacts:/app/artifacts
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/api/v1/health | grep -q '\"status\":\"healthy\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 150s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: netsentinel-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3080}:80"
+
+volumes:
+  model_artifacts:
+    driver: local

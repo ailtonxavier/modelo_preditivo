@@ -1,0 +1,100 @@
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = Path(os.getenv("DATA_DIR", str(BASE_DIR.parent)))
+ARTIFACTS_DIR = Path(os.getenv("ARTIFACTS_DIR", str(BASE_DIR / "artifacts")))
+
+TRAIN_CSV = Path(os.getenv("TRAIN_CSV", str(DATA_DIR / "unsw_train.csv")))
+TEST_CSV = Path(os.getenv("TEST_CSV", str(DATA_DIR / "unsw_test.csv")))
+
+CATEGORICAL_FEATURES = ["proto", "service", "state"]
+
+NUMERIC_FEATURES = [
+    "dur",
+    "spkts",
+    "dpkts",
+    "sbytes",
+    "dbytes",
+    "rate",
+    "sttl",
+    "dttl",
+    "sload",
+    "dload",
+    "sloss",
+    "dloss",
+    "sinpkt",
+    "dinpkt",
+    "sjit",
+    "djit",
+    "swin",
+    "stcpb",
+    "dtcpb",
+    "dwin",
+    "tcprtt",
+    "synack",
+    "ackdat",
+    "smean",
+    "dmean",
+    "trans_depth",
+    "response_body_len",
+    "ct_srv_src",
+    "ct_state_ttl",
+    "ct_dst_ltm",
+    "ct_src_dport_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm",
+    "is_ftp_login",
+    "ct_ftp_cmd",
+    "ct_flw_http_mthd",
+    "ct_src_ltm",
+    "ct_srv_dst",
+    "is_sm_ips_ports",
+]
+
+ALL_FEATURES = CATEGORICAL_FEATURES + NUMERIC_FEATURES
+
+FEATURE_METADATA = {
+    "proto": {"label": "Protocolo", "group": "Identificacao", "description": "Protocolo de transporte/rede (tcp, udp, arp, ospf, etc.)"},
+    "service": {"label": "Servico", "group": "Identificacao", "description": "Servico de aplicacao detectado (http, dns, smtp, ftp, ssh, etc.)"},
+    "state": {"label": "Estado da Conexao", "group": "Identificacao", "description": "Estado final da sessao de rede (FIN, INT, CON, REQ, RST)"},
+    "dur": {"label": "Duracao (s)", "group": "Fluxo", "description": "Duracao total do fluxo em segundos"},
+    "spkts": {"label": "Pacotes Origem", "group": "Volume", "description": "Contagem de pacotes enviados da origem para o destino"},
+    "dpkts": {"label": "Pacotes Destino", "group": "Volume", "description": "Contagem de pacotes enviados do destino para a origem"},
+    "sbytes": {"label": "Bytes Origem", "group": "Volume", "description": "Volume de bytes transmitidos da origem para o destino"},
+    "dbytes": {"label": "Bytes Destino", "group": "Volume", "description": "Volume de bytes transmitidos do destino para a origem"},
+    "rate": {"label": "Taxa de Pacotes (pkt/s)", "group": "Fluxo", "description": "Taxa media de pacotes por segundo"},
+    "sttl": {"label": "Source TTL", "group": "Cabecalho IP", "description": "Time-to-Live dos pacotes enviados pela origem"},
+    "dttl": {"label": "Destination TTL", "group": "Cabecalho IP", "description": "Time-to-Live dos pacotes enviados pelo destino"},
+    "sload": {"label": "Carga Origem (bps)", "group": "Fluxo", "description": "Bits por segundo transmitidos pela origem"},
+    "dload": {"label": "Carga Destino (bps)", "group": "Fluxo", "description": "Bits por segundo transmitidos pelo destino"},
+    "sloss": {"label": "Perda Origem", "group": "Qualidade", "description": "Pacotes retransmitidos ou perdidos na origem"},
+    "dloss": {"label": "Perda Destino", "group": "Qualidade", "description": "Pacotes retransmitidos ou perdidos no destino"},
+    "sinpkt": {"label": "Intervalo Origem (ms)", "group": "Temporizacao", "description": "Tempo medio entre chegadas de pacotes da origem"},
+    "dinpkt": {"label": "Intervalo Destino (ms)", "group": "Temporizacao", "description": "Tempo medio entre chegadas de pacotes do destino"},
+    "sjit": {"label": "Jitter Origem (ms)", "group": "Temporizacao", "description": "Variacao de atraso (jitter) na origem"},
+    "djit": {"label": "Jitter Destino (ms)", "group": "Temporizacao", "description": "Variacao de atraso (jitter) no destino"},
+    "swin": {"label": "Janela TCP Origem", "group": "TCP", "description": "Tamanho da janela TCP anunciada pela origem"},
+    "stcpb": {"label": "TCP Base Seq Origem", "group": "TCP", "description": "Numero de sequencia base TCP da origem"},
+    "dtcpb": {"label": "TCP Base Seq Destino", "group": "TCP", "description": "Numero de sequencia base TCP do destino"},
+    "dwin": {"label": "Janela TCP Destino", "group": "TCP", "description": "Tamanho da janela TCP anunciada pelo destino"},
+    "tcprtt": {"label": "TCP RTT (s)", "group": "TCP", "description": "Round-trip time da negociacao TCP (synack + ackdat)"},
+    "synack": {"label": "TCP SYN-ACK (s)", "group": "TCP", "description": "Tempo entre SYN e SYN_ACK"},
+    "ackdat": {"label": "TCP ACK-DATA (s)", "group": "TCP", "description": "Tempo entre SYN_ACK e ACK"},
+    "smean": {"label": "Tamanho Medio Origem", "group": "Volume", "description": "Media de bytes por pacote enviados pela origem"},
+    "dmean": {"label": "Tamanho Medio Destino", "group": "Volume", "description": "Media de bytes por pacote enviados pelo destino"},
+    "trans_depth": {"label": "Profundidade HTTP", "group": "Aplicacao", "description": "Profundidade de pipeline em conexoes HTTP"},
+    "response_body_len": {"label": "Tamanho Corpo HTTP", "group": "Aplicacao", "description": "Tamanho nao comprimido do conteudo retornado por HTTP"},
+    "ct_srv_src": {"label": "Conexoes Servico/Origem", "group": "Agregacao Temporal", "description": "Conexoes recentes com mesmo servico e IP de origem"},
+    "ct_state_ttl": {"label": "Indice Estado/TTL", "group": "Agregacao Temporal", "description": "Contagem combinada baseada em faixas de sttl/dttl e estado"},
+    "ct_dst_ltm": {"label": "Conexoes Destino (LTM)", "group": "Agregacao Temporal", "description": "Conexoes para o mesmo destino nas ultimas 100 conexoes"},
+    "ct_src_dport_ltm": {"label": "Origem -> Porta Destino", "group": "Agregacao Temporal", "description": "Conexoes com mesma origem e porta de destino"},
+    "ct_dst_sport_ltm": {"label": "Destino -> Porta Origem", "group": "Agregacao Temporal", "description": "Conexoes com mesmo destino e porta de origem"},
+    "ct_dst_src_ltm": {"label": "Par Origem-Destino", "group": "Agregacao Temporal", "description": "Conexoes entre o mesmo par de origem e destino"},
+    "is_ftp_login": {"label": "Login FTP", "group": "Aplicacao", "description": "Indica se sessao FTP utilizou autenticacao"},
+    "ct_ftp_cmd": {"label": "Comandos FTP", "group": "Aplicacao", "description": "Quantidade de fluxos com comandos em sessao FTP"},
+    "ct_flw_http_mthd": {"label": "Metodos HTTP", "group": "Aplicacao", "description": "Contagem de metodos GET/POST em fluxos HTTP"},
+    "ct_src_ltm": {"label": "Conexoes Origem (LTM)", "group": "Agregacao Temporal", "description": "Conexoes da mesma origem nas ultimas 100 conexoes"},
+    "ct_srv_dst": {"label": "Conexoes Servico/Destino", "group": "Agregacao Temporal", "description": "Conexoes recentes com mesmo servico e IP de destino"},
+    "is_sm_ips_ports": {"label": "IPs/Portas Identicos", "group": "Agregacao Temporal", "description": "Indica igualdade entre IP/porta de origem e destino"},
+}
