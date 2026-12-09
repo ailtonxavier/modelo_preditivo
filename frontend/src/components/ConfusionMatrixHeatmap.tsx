@@ -10,57 +10,49 @@ export function BinaryConfusionMatrix({ tp, fp, tn, fn }: BinaryConfusionProps) 
   const pct = (v: number) => `${((100 * v) / total).toFixed(1)}%`;
 
   return (
-    <div className="grid grid-cols-[105px_1fr_1fr] gap-2 text-xs">
+    <div className="grid grid-cols-[96px_1fr_1fr] gap-2.5 text-xs">
       <div />
-      <div className="border-b border-[#485364] pb-1.5 text-center font-mono-num text-[10px] font-semibold uppercase tracking-wider text-[#9FB0C3]">
+      <div className="pb-1 text-center font-semibold text-slate-500">
         Previsto: Normal
       </div>
-      <div className="border-b border-[#485364] pb-1.5 text-center font-mono-num text-[10px] font-semibold uppercase tracking-wider text-[#9FB0C3]">
+      <div className="pb-1 text-center font-semibold text-slate-500">
         Previsto: Ataque
       </div>
 
-      <div className="flex items-center justify-end pr-2 font-mono-num text-[10px] font-semibold uppercase tracking-wider text-[#9FB0C3]">
+      <div className="flex items-center justify-end pr-2 font-semibold text-slate-500">
         Real: Normal
       </div>
-      <div className="border border-[#2DD4BF]/35 bg-[#2DD4BF]/10 p-3.5 text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
-          Acerto Normal (VN)
-        </p>
-        <p className="font-mono-num mt-1 text-lg font-semibold text-[#F3F6FA]">
+      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-center">
+        <p className="text-[11px] font-semibold text-emerald-700">Normal correto</p>
+        <p className="font-mono-num mt-1 text-lg font-bold text-slate-900">
           {tn.toLocaleString("pt-BR")}
         </p>
-        <p className="font-mono-num mt-0.5 text-[11px] text-[#9FB0C3]">{pct(tn)}</p>
+        <p className="font-mono-num text-[11px] text-emerald-700">{pct(tn)}</p>
       </div>
-      <div className="border border-[#FBBF24]/35 bg-[#FBBF24]/10 p-3.5 text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#FBBF24]">
-          Falso Alarme (FP)
-        </p>
-        <p className="font-mono-num mt-1 text-lg font-semibold text-[#F3F6FA]">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-center">
+        <p className="text-[11px] font-semibold text-amber-700">Falso alarme</p>
+        <p className="font-mono-num mt-1 text-lg font-bold text-slate-900">
           {fp.toLocaleString("pt-BR")}
         </p>
-        <p className="font-mono-num mt-0.5 text-[11px] text-[#9FB0C3]">{pct(fp)}</p>
+        <p className="font-mono-num text-[11px] text-amber-700">{pct(fp)}</p>
       </div>
 
-      <div className="flex items-center justify-end pr-2 font-mono-num text-[10px] font-semibold uppercase tracking-wider text-[#9FB0C3]">
+      <div className="flex items-center justify-end pr-2 font-semibold text-slate-500">
         Real: Ataque
       </div>
-      <div className="border border-[#F87171]/35 bg-[#F87171]/10 p-3.5 text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#F87171]">
-          Ataque Perdido (FN)
-        </p>
-        <p className="font-mono-num mt-1 text-lg font-semibold text-[#F3F6FA]">
+      <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-center">
+        <p className="text-[11px] font-semibold text-rose-700">Ataque perdido</p>
+        <p className="font-mono-num mt-1 text-lg font-bold text-slate-900">
           {fn.toLocaleString("pt-BR")}
         </p>
-        <p className="font-mono-num mt-0.5 text-[11px] text-[#9FB0C3]">{pct(fn)}</p>
+        <p className="font-mono-num text-[11px] text-rose-700">{pct(fn)}</p>
       </div>
-      <div className="border border-[#60A5FA]/35 bg-[#60A5FA]/12 p-3.5 text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#60A5FA]">
-          Ataque Detectado (VP)
-        </p>
-        <p className="font-mono-num mt-1 text-lg font-semibold text-[#F3F6FA]">
+      <div className="rounded-xl border border-blue-200 bg-blue-50 p-3.5 text-center">
+        <p className="text-[11px] font-semibold text-blue-700">Ataque detectado</p>
+        <p className="font-mono-num mt-1 text-lg font-bold text-slate-900">
           {tp.toLocaleString("pt-BR")}
         </p>
-        <p className="font-mono-num mt-0.5 text-[11px] text-[#9FB0C3]">{pct(tp)}</p>
+        <p className="font-mono-num text-[11px] text-blue-700">{pct(tp)}</p>
       </div>
     </div>
   );

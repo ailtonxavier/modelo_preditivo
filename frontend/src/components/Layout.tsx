@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { RefreshCw } from "lucide-react";
+import { BarChart3, Database, LayoutDashboard, RefreshCw, ShieldCheck } from "lucide-react";
 import type { HealthResponse } from "../types/api";
 
-export type NavTab = "overview" | "models" | "eda" | "simulator" | "batch";
+export type NavTab = "overview" | "models" | "eda";
 
 interface LayoutProps {
   activeTab: NavTab;
@@ -13,36 +13,29 @@ interface LayoutProps {
   children: ReactNode;
 }
 
-const NAV_ITEMS: { id: NavTab; code: string; label: string; description: string }[] = [
+const NAV_ITEMS: {
+  id: NavTab;
+  label: string;
+  subtitle: string;
+  icon: typeof LayoutDashboard;
+}[] = [
   {
     id: "overview",
-    code: "01",
-    label: "Visão Geral",
-    description: "Resumo dos dados e comparação entre os modelos treinados",
+    label: "Resumo",
+    subtitle: "Visão geral dos resultados e comparação direta entre SVM e KNN",
+    icon: LayoutDashboard,
   },
   {
     id: "models",
-    code: "02",
-    label: "Avaliação dos Modelos",
-    description: "Curva ROC, ponto de corte, matriz de confusão e importância das variáveis",
+    label: "KNN vs SVM",
+    subtitle: "Desempenho detalhado, variáveis mais importantes e ajuste de sensibilidade",
+    icon: BarChart3,
   },
   {
     id: "eda",
-    code: "03",
-    label: "Exploração dos Dados",
-    description: "Distribuição de protocolos, serviços, TTL e médias das variáveis",
-  },
-  {
-    id: "simulator",
-    code: "04",
-    label: "Testar Predição",
-    description: "Classificação de um fluxo individual com explicação dos fatores",
-  },
-  {
-    id: "batch",
-    code: "05",
-    label: "Análise em Lote",
-    description: "Classificação de múltiplos registros por amostra ou arquivo CSV",
+    label: "Explorar Dados",
+    subtitle: "Características da base UNSW-NB15, protocolos, serviços e TTL",
+    icon: Database,
   },
 ];
 
@@ -58,120 +51,95 @@ export function Layout({
   const currentNav = NAV_ITEMS.find((i) => i.id === activeTab) || NAV_ITEMS[0];
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-[#E6EDF3]">
-      {/* Barra superior de informações */}
-      <div className="border-b border-[#1F2735] bg-[#080B11]">
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-6 py-2 text-[11px] text-[#8B949E]">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-num">
-            <span className="font-semibold tracking-wide text-[#60A5FA]">
-              UNSW-NB15
-            </span>
-            <span className="text-[#2B3545]">|</span>
-            <span>TREINO: 82.332 REGISTROS · TESTE: 175.341 REGISTROS</span>
+    <div className="min-h-screen bg-slate-50 text-slate-800">
+      {/* Cabeçalho amigável */}
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+                Detecção de Intrusões em Redes
+              </h1>
+              <p className="text-xs text-slate-500">
+                Base UNSW-NB15 · Modelos <span className="font-semibold text-blue-700">SVM</span> e{" "}
+                <span className="font-semibold text-emerald-700">KNN</span>
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5 font-mono-num">
+          <div className="flex items-center gap-3">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
+                isHealthy
+                  ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+                  : "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
+              }`}
+            >
               <span
                 className={`h-2 w-2 rounded-full ${
-                  isHealthy ? "bg-[#2DD4BF]" : "bg-[#FBBF24] animate-pulse"
+                  isHealthy ? "bg-emerald-500" : "animate-pulse bg-amber-500"
                 }`}
               />
-              <span className="text-[#E6EDF3]">
-                {isHealthy ? "API ONLINE" : "CARREGANDO"}
-              </span>
-            </div>
+              {isHealthy ? "Online" : "Carregando"}
+            </span>
 
             <button
               type="button"
               onClick={onRefresh}
               disabled={isRefreshing}
-              className="inline-flex items-center gap-1.5 border border-[#2B3545] bg-[#121824] px-2.5 py-1 text-[11px] font-medium text-[#E6EDF3] transition-colors hover:border-[#60A5FA] hover:text-[#60A5FA] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs transition-colors hover:bg-slate-50 disabled:opacity-50"
             >
-              <RefreshCw className={`h-3 w-3 ${isRefreshing ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
               Atualizar
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Cabeçalho principal */}
-      <header className="border-b border-[#1F2735] bg-[#0F141F]">
-        <div className="mx-auto max-w-[1320px] px-6 pt-5 pb-4">
-          <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
-            <div>
-              <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.12em] text-[#8B949E]">
-                Ciência de Dados Preditiva · Segurança de Redes
-              </p>
-              <h1 className="font-serif-editorial mt-1 text-2xl font-semibold tracking-tight text-[#F3F6FA] sm:text-3xl">
-                Detecção Preditiva de Intrusão em Redes (UNSW-NB15)
-              </h1>
-            </div>
-            <div className="border-l-2 border-[#60A5FA] pl-3.5 text-xs text-[#9FB0C3]">
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#8B949E]">
-                Modelos Comparados
-              </span>
-              <span className="font-mono-num text-[#E6EDF3]">
-                LightGBM · Floresta Aleatória · Regressão Logística
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Navegação horizontal */}
-        <nav className="sticky top-0 z-30 border-t border-[#1C2432] bg-[#0F141F]/95 backdrop-blur-sm">
-          <div className="mx-auto flex max-w-[1320px] overflow-x-auto px-6">
+        {/* Navegação em abas simples */}
+        <div className="border-t border-slate-100 bg-slate-50/70">
+          <nav className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-5 py-2">
             {NAV_ITEMS.map((item) => {
               const active = activeTab === item.id;
+              const Icon = item.icon;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => onChangeTab(item.id)}
-                  className={`flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-xs font-medium transition-colors ${
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all ${
                     active
-                      ? "border-[#60A5FA] text-[#60A5FA]"
-                      : "border-transparent text-[#8B949E] hover:border-[#2B3545] hover:text-[#E6EDF3]"
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "text-slate-600 hover:bg-white hover:text-slate-900"
                   }`}
                 >
-                  <span
-                    className={`font-mono-num text-[11px] ${
-                      active ? "font-semibold text-[#60A5FA]" : "text-[#6B7280]"
-                    }`}
-                  >
-                    {item.code}
-                  </span>
-                  <span className={active ? "font-semibold" : "font-medium"}>
-                    {item.label}
-                  </span>
+                  <Icon className="h-4 w-4" />
+                  {item.label}
                 </button>
               );
             })}
-          </div>
-        </nav>
+          </nav>
+        </div>
       </header>
 
-      {/* Conteúdo */}
-      <main className="mx-auto max-w-[1320px] px-6 py-7">
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#1F2735] pb-3">
-          <div className="flex items-baseline gap-3">
-            <span className="font-mono-num text-xs font-semibold text-[#60A5FA]">
-              {currentNav.code}
-            </span>
-            <h2 className="font-serif-editorial text-xl font-semibold text-[#F3F6FA]">
-              {currentNav.label}
-            </h2>
-          </div>
-          <p className="text-xs text-[#8B949E]">{currentNav.description}</p>
+      {/* Conteúdo principal */}
+      <main className="mx-auto max-w-6xl px-5 py-7">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            {currentNav.label}
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">{currentNav.subtitle}</p>
         </div>
 
         {children}
       </main>
 
-      <footer className="mt-10 border-t border-[#1F2735] bg-[#080B11]">
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-6 py-4 text-[11px] text-[#8B949E]">
-          <span>Aplicação Preditiva UNSW-NB15 — Python (FastAPI · Scikit-Learn · LightGBM) e React (Recharts)</span>
-          <span className="font-mono-num">Treinado em unsw_train.csv e avaliado em unsw_test.csv</span>
+      <footer className="mt-12 border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-xs text-slate-500">
+          <span>Análise Preditiva UNSW-NB15 — KNN e SVM (Python · Scikit-Learn · React)</span>
+          <span>Treinado em unsw_train.csv · Avaliado em unsw_test.csv</span>
         </div>
       </footer>
     </div>
