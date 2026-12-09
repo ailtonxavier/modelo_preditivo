@@ -17,21 +17,20 @@ logger = logging.getLogger("unsw.main")
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    logger.info("Starting UNSW-NB15 Predictive Intrusion Analytics API...")
+    logger.info("Iniciando API de Análise Preditiva UNSW-NB15 (KNN e SVM)...")
     engine.initialize()
-    logger.info("Predictive engine ready.")
+    logger.info("Relatórios e modelos KNN/SVM prontos.")
     yield
-    logger.info("Shutting down API.")
+    logger.info("Encerrando API.")
 
 
 app = FastAPI(
-    title="NetSentinel UNSW-NB15 Predictive Analytics API",
+    title="Análise Preditiva UNSW-NB15 (KNN & SVM)",
     description=(
-        "Plataforma de ciencia de dados preditiva para deteccao de intrusao em redes "
-        "baseada no dataset UNSW-NB15, com benchmark multi-modelo, calibracao de limiar, "
-        "explicabilidade local SHAP e inferencia em lote."
+        "API simplificada de detecção de intrusão em redes sobre o dataset UNSW-NB15, "
+        "comparando os modelos clássicos KNN e SVM com análise de variáveis mais importantes."
     ),
-    version="1.0.0",
+    version="2.0.0",
     lifespan=lifespan,
 )
 
@@ -50,7 +49,7 @@ app.include_router(api_router)
 @app.get("/")
 def root():
     return {
-        "service": "NetSentinel UNSW-NB15 Predictive Analytics API",
+        "service": "Análise Preditiva UNSW-NB15 (KNN & SVM)",
         "docs": "/docs",
         "health": "/api/v1/health",
     }
